@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Milovini: отчёт за ноябрь 2026 · TargetFactory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="preload" as="image" href="../img/tall-pink.webp">
+<style>
+:root{
+  --dark:#202020; --black:#111; --green:#CEFE46; --green-h:#CEFF32; --green-t:#ABD243;
+  --bg:#DBDBDB; --light:#F4F4F4; --white:#fff;
+  --muted:rgba(0,0,0,.4); --muted-w:rgba(255,255,255,.62);
+  --ease:cubic-bezier(.2,.75,.25,1); --pop:cubic-bezier(.18,.89,.32,1.22);
+  --r-sec:clamp(38px,6.25vw,120px); --r-card:30px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter Tight",Inter,Arial,sans-serif;color:var(--dark);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1200px,100% - 2*clamp(16px,4vw,40px));margin:0 auto;position:relative}
+
+/* ---------- header (как на сайте) ---------- */
+.hdr{position:fixed;z-index:50;left:0;top:0;width:100%;pointer-events:none}
+.hdr__in{min-height:92px;padding:16px clamp(18px,3vw,42px);display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:24px}
+.hdr__soc,.hdr__nav{pointer-events:auto}
+.hdr__soc{display:flex;gap:3px}
+.hdr__soc a{width:44px;height:44px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;transition:background-color .28s,color .28s,transform .28s}
+.hdr__soc a:hover{background:var(--green-h);color:#000;transform:translateY(-2px)}
+.hdr__soc svg{width:20px;height:20px}
+.hdr__nav{justify-self:center;display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:100px;background:var(--dark)}
+.hdr__nav nav{display:flex;gap:clamp(20px,2.4vw,38px);white-space:nowrap}
+.hdr__nav a{min-height:44px;display:inline-flex;align-items:center;color:#fff;font-size:14px;font-weight:600;transition:color .25s}
+.hdr__nav a:hover{color:var(--green-h)}
+
+/* ---------- общие элементы ---------- */
+.sec{border-radius:var(--r-sec);padding:clamp(48px,7vw,96px) 0;margin-top:clamp(10px,1.5vw,18px);position:relative}
+.sec--grey{background:radial-gradient(900px 520px at 88% 6%,rgba(255,255,255,.7),transparent 62%),radial-gradient(760px 480px at 2% 98%,rgba(0,0,0,.06),transparent 60%),var(--bg)}
+.sec--light{background:radial-gradient(820px 500px at 8% 0%,#fff,transparent 60%),radial-gradient(700px 460px at 100% 100%,rgba(0,0,0,.035),transparent 60%),var(--light)}
+.sec--dark{background:var(--dark);color:#fff}
+.sec>.wrap{z-index:2}
+.tag{display:inline-block;background:#fff;color:var(--dark);border-radius:100px;padding:7px 16px;font-size:13px;font-weight:500}
+.sec--dark .tag{background:rgba(255,255,255,.1);color:#fff}
+.h2{font-size:clamp(28px,3.4vw,44px);font-weight:600;letter-spacing:-1.2px;line-height:1.02;margin:16px 0 12px;max-width:820px}
+.h2 em{font-style:normal;color:var(--green-t)} .sec--dark .h2 em{color:var(--green)}
+.lead{font-size:clamp(14px,1.2vw,16px);line-height:1.45;font-weight:500;color:var(--muted);max-width:760px}
+.lead b{color:var(--dark);font-weight:600}
+.sec--dark .lead,.card--dark .lead,.card--glass .lead{color:var(--muted-w)}
+.sec--dark .lead b,.card--dark .lead b{color:#fff}
+.grid{display:grid;gap:clamp(8px,1vw,12px)}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border-radius:var(--r-card);padding:clamp(20px,2.2vw,30px)}
+.card--light{background:var(--light)} .card--green{background:var(--green)} .card--dark{background:var(--dark);color:#fff} .card--glass{background:rgba(255,255,255,.07);color:#fff}
+.h3{font-size:clamp(18px,1.6vw,21px);font-weight:600;letter-spacing:-.5px;line-height:1.15}
+.kpi{font-size:clamp(34px,4vw,54px);font-weight:600;letter-spacing:-1.6px;line-height:1;font-variant-numeric:tabular-nums}
+.kpi-l{font-size:14px;font-weight:500;margin-top:10px;color:var(--muted)}
+.card--green .kpi-l{color:rgba(0,0,0,.6)} .card--dark .kpi-l,.card--glass .kpi-l{color:var(--muted-w)}
+.num{min-width:46px;height:46px;padding:0 10px;border-radius:50px;background:var(--green);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none;color:var(--dark)}
+.btn{display:inline-flex;align-items:center;gap:13px;min-height:55px;padding:5px 5px 5px 25px;border-radius:100px;background:var(--dark);color:#fff;font-size:14.8px;font-weight:600;transition:transform .3s var(--ease)}
+.mt{margin-top:clamp(24px,3vw,40px)}
+.small{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.4}
+.sec--dark .small{color:var(--muted-w)}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:100px;padding:8px 14px;font-size:13px;font-weight:600}
+.pill--dark{background:var(--dark);color:var(--green)}
+
+/* ---------- анимации появления (как fmFadeUp на сайте) ---------- */
+[data-a]{opacity:0;transform:translateY(26px)}
+.in[data-a],.in [data-a]{animation:fadeUp .8s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:translateY(28px) scale(.88) rotate(var(--r0,-3deg))}100%{opacity:1;transform:translateY(0) scale(1) rotate(var(--r1,2deg))}}
+@keyframes float{0%{transform:translateY(0) rotate(var(--r1,2deg))}100%{transform:translateY(-7px) rotate(var(--r1,2deg))}}
+@keyframes grow{0%{opacity:0;transform:translateY(70px) scale(.92)}100%{opacity:1;transform:none}}
+@keyframes sway{0%{transform:rotate(-.8deg)}100%{transform:rotate(.8deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(206,254,70,.7)}100%{box-shadow:0 0 0 14px rgba(206,254,70,0)}}
+
+/* ---------- букеты ---------- */
+
+/* ---------- hero ---------- */
+.hero{background:radial-gradient(1000px 680px at 80% 34%,rgba(255,255,255,.8),transparent 62%),radial-gradient(700px 500px at 0% 100%,rgba(0,0,0,.05),transparent 60%),var(--bg);border-radius:0 0 var(--r-sec) var(--r-sec);padding:clamp(110px,12vw,150px) 0 clamp(48px,6vw,80px);overflow:hidden;position:relative}
+.hero__grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end;position:relative}
+.period{display:inline-flex;align-items:center;gap:12px;padding:8px 20px 8px 8px;border-radius:16px;background:rgba(255,255,255,.94);margin-bottom:clamp(28px,4vw,56px)}
+.period i{width:48px;height:48px;flex:none;display:flex}
+.period i svg{width:100%;height:100%}
+.period b{display:block;font-size:14px} .period small{font-size:15px;font-weight:600;letter-spacing:-.2px}
+.hero h1{font-size:clamp(38px,5vw,66px);font-weight:600;letter-spacing:-1.6px;line-height:1}
+.hero h1 em{font-style:normal;color:var(--green-t)}
+.hero__desc{margin-top:26px;font-size:clamp(15px,1.3vw,18px);line-height:1.4;font-weight:500;color:rgba(0,0,0,.55);max-width:520px}
+.hero__grid>div:first-child{position:relative;z-index:2}
+.hero__vis{position:relative;height:clamp(460px,44vw,600px)}
+
+/* ---------- букеты: ваза всегда уходит под карточки или за край блока ---------- */
+.fl{position:absolute;pointer-events:none;overflow:hidden;z-index:1}
+.fl__g{position:absolute;inset:0;opacity:0}
+.in .fl__g,.fl.in .fl__g{animation:rise 1.5s var(--ease) both;animation-delay:var(--d,.1s)}
+@keyframes rise{from{opacity:0;transform:translateY(90px) scale(.96)}to{opacity:1;transform:none}}
+.fl__p{position:absolute;inset:0;will-change:transform}
+.fl img{position:absolute;max-width:none;filter:drop-shadow(-16px 26px 34px rgba(0,0,0,.13))}
+.sec--dark .fl img{filter:drop-shadow(0 -6px 44px rgba(0,0,0,.4))}
+/* первый экран: высокий букет, низ вазы спрятан под карточками с цифрами */
+.fl--hero{overflow:visible;right:-6%;top:-30px;bottom:calc(-1 * clamp(110px,10vw,150px));width:70%}
+.fl--hero img{right:0;bottom:0;height:100%;width:auto}
+/* «как считаем»: ваза срезана правым и нижним краем, цветы выходят из блока вверх (реф. 2) */
+.sec--spill{margin-top:clamp(70px,9vw,140px)}
+.fl--side{right:0;bottom:0;top:calc(-1 * clamp(70px,9vw,140px));width:56%;border-bottom-right-radius:var(--r-sec)}
+.fl--side img{right:-20%;bottom:-13%;height:min(900px,100%);width:auto}
+/* продажи: цветы поднимаются из нижнего края тёмного блока (реф. 1) */
+.fl--bottom{right:clamp(10px,3vw,50px);bottom:0;width:min(44%,560px);aspect-ratio:1378/780}
+.fl--bottom img{left:0;top:0;width:100%;height:auto}
+/* план: розы сбоку, ваза срезана краем блока (реф. 2) */
+.fl--plan{right:0;bottom:0;width:min(44%,620px);height:560px;border-bottom-right-radius:var(--r-sec)}
+.fl--plan img{right:-22%;bottom:-17%;width:122%;height:auto}
+.leadc{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;width:228px;padding:15px 14px;border-radius:12px;background:rgba(255,255,255,.96);box-shadow:0 8px 30px rgba(0,0,0,.08);opacity:0}
+.leadc--dark{background:var(--dark);color:#fff}
+.leadc i{width:40px;height:40px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;color:#fff;font-size:17px}
+.leadc small{display:block;font-size:11px;opacity:.6} .leadc b{font-size:16px;letter-spacing:-.3px}
+.leadc em{position:absolute;right:-8px;top:-11px;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--green);color:var(--dark);font-size:11px;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}
+.hero.in .leadc{animation:pop .72s var(--pop) both,float 6s ease-in-out 1.4s infinite alternate;animation-delay:var(--d),calc(var(--d) + .8s)}
+.l1{left:-6%;top:6%;--r0:-3deg;--r1:2deg;--d:.55s} .l2{left:8%;top:30%;--r0:3deg;--r1:-3deg;--d:.7s} .l3{left:-8%;top:54%;--r0:-2deg;--r1:1.5deg;--d:.85s} .l4{left:4%;top:78%;--r0:2deg;--r1:-1.5deg;--d:1s}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1vw,12px);margin-top:clamp(36px,5vw,64px);position:relative;z-index:4}
+.kpis .card{transition:transform .35s var(--ease)}
+.kpis .card:hover{transform:translateY(-4px)}
+
+/* ---------- блок с букетом сбоку (референс 1) ---------- */
+.split .lead{max-width:540px}
+.split{display:grid;grid-template-columns:1fr minmax(260px,.62fr);gap:clamp(16px,3vw,40px);align-items:stretch}
+.ncards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,12px)}
+.ncard{background:var(--light);border-radius:var(--r-card);padding:clamp(20px,2.2vw,28px);display:flex;flex-direction:column;gap:14px;transition:transform .35s var(--ease),background-color .35s}
+.sec--grey .ncard{background:#fff}
+.ncard:hover{transform:translateY(-4px)}
+.ncard .num{align-self:flex-start}
+.ncard p{font-size:15px;line-height:1.4;font-weight:500}
+.ncard p span{color:var(--muted)}
+
+/* ---------- графики ---------- */
+.weeks{display:flex;align-items:flex-end;gap:clamp(6px,1.2vw,18px);height:320px;padding-top:56px}
+.wk{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;position:relative}
+.wk b{font-size:14px} .wk span{font-size:12px;color:var(--muted);margin-top:6px}
+.wk .other,.wk .ad{width:100%;border-radius:14px;transform-origin:bottom;transform:scaleY(0);transition:transform 1s var(--ease);transition-delay:var(--d)}
+.wk .other{background:var(--dark);border-radius:10px;min-height:8px}
+.wk .ad{background:var(--green)}
+.wk--fail .ad{background:repeating-linear-gradient(-45deg,#FC3F1D 0 6px,#ff7a5c 6px 12px)}
+.in .wk .other,.in .wk .ad{transform:scaleY(1)}
+.wk b{opacity:0;transition:opacity .5s;transition-delay:calc(var(--d) + .6s)} .in .wk b{opacity:1}
+.fail{position:absolute;bottom:calc(100% + 0px);left:50%;transform:translate(-50%,10px);white-space:nowrap;background:var(--dark);color:#fff;border-radius:100px;padding:7px 12px;font-size:12px;font-weight:600;opacity:0;transition:opacity .6s,transform .6s var(--pop);transition-delay:1.2s;display:flex;align-items:center;gap:7px}
+.fail:before{content:'';width:8px;height:8px;border-radius:50%;background:#FC3F1D;animation:pulseR 1.6s infinite}
+@keyframes pulseR{0%{box-shadow:0 0 0 0 rgba(252,63,29,.7)}100%{box-shadow:0 0 0 9px rgba(252,63,29,0)}}
+.in .fail{opacity:1;transform:translate(-50%,0)}
+.wk--fail{z-index:2}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;margin-top:16px;align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+
+.funnel{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:32px}
+.fstep{height:64px;border-radius:32px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-size:15px;font-weight:500;color:var(--dark);width:var(--w);clip-path:inset(0 50% 0 50% round 32px);transition:clip-path 1s var(--ease);transition-delay:var(--d)}
+.fstep b{font-size:clamp(20px,2vw,26px);font-weight:700}
+.in .fstep{clip-path:inset(0 0 0 0 round 32px)}
+
+.donut{width:180px;height:180px;flex:none}
+.donut circle{fill:none;stroke-width:26;transform:rotate(-90deg);transform-origin:center}
+.donut .s1,.donut .s2{stroke-dasharray:0 377;transition:stroke-dasharray 1.4s var(--ease) .2s}
+.in .donut .s1{stroke-dasharray:186.3 377} .in .donut .s2{stroke-dasharray:190.7 377}
+
+.tbars{display:flex;align-items:flex-end;gap:clamp(8px,2vw,30px);height:240px;margin-top:20px}
+.tb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.tb div{width:100%;border-radius:16px;height:var(--h);transform:scaleY(0);transform-origin:bottom;transition:transform 1s var(--ease);transition-delay:var(--d)}
+.in .tb div{transform:scaleY(1)}
+.tb b{font-size:15px} .tb span{font-size:12.5px;color:var(--muted);text-align:center}
+.tb--junk div{background:repeating-linear-gradient(-45deg,#e6e6e6 0 7px,#d2d2d2 7px 14px)}
+.tb--junk b,.tb--junk span{color:rgba(0,0,0,.32)}
+.tbsep{width:1px;align-self:stretch;background:repeating-linear-gradient(180deg,rgba(0,0,0,.25) 0 5px,transparent 5px 10px);flex:none}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:12.5px;font-weight:600;color:var(--muted);text-align:right;padding:12px 10px;border-bottom:1px solid rgba(0,0,0,.08)}
+th:first-child,td:first-child{text-align:left}
+td{padding:14px 10px;text-align:right;border-bottom:1px solid rgba(0,0,0,.06)}
+tr.hl td{background:rgba(206,254,70,.38)}
+tr.hl td:first-child{border-radius:14px 0 0 14px} tr.hl td:last-child{border-radius:0 14px 14px 0}
+.tablewrap{overflow-x:auto}
+
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:18px;align-items:flex-start;transition:transform .35s var(--ease)}
+.step:hover{transform:translateX(6px)}
+.step p{margin-top:6px}
+
+ul.clean{list-style:none;margin-top:20px} ul.clean li{position:relative;padding-left:22px;margin:10px 0;font-size:15px;line-height:1.45;font-weight:500}
+ul.clean li:before{content:'✦';position:absolute;left:0;top:1px;font-size:11px;color:var(--green)}
+
+/* продажи: букет выходит из блока (референс 2) */
+.sales-conv{max-width:calc(100% - min(44%,560px) - 10px)}
+
+
+/* план: букет закреплён сбоку */
+.plan{display:grid;grid-template-columns:1fr minmax(240px,.5fr);gap:clamp(16px,3vw,40px)}
+.plan .steps{position:relative;z-index:2}
+
+.final{background:var(--dark);color:#fff;border-radius:var(--r-sec);margin-top:clamp(10px,1.5vw,18px);padding:clamp(48px,6vw,80px) 0;position:relative}
+.final__in{text-align:center;display:flex;flex-direction:column;align-items:center}
+.final .h2{margin-left:auto;margin-right:auto}
+.final .lead{color:var(--muted-w)}
+
+.foot{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+
+/* ---------- адаптив ---------- */
+@media (max-width:980px){
+  .hero{padding-top:96px}
+  .period{position:absolute;top:-82px;right:0;margin:0;padding:6px 14px 6px 6px;gap:10px;z-index:3}
+  .period i{width:40px;height:40px} .period b{font-size:12.5px} .period small{font-size:13.5px}
+  .sales-conv{max-width:none}
+  .sec--grey,.sec--light{background:var(--bg)} .sec--light{background:var(--light)}
+  .fl--side,.fl--bottom,.fl--plan{position:relative;inset:auto;width:auto;height:auto;margin:calc(-1 * var(--over)) 0 calc(-1 * clamp(48px,7vw,96px));aspect-ratio:var(--ar);max-height:none;overflow:visible;clip-path:inset(-600px 0 0 0 round 0 0 var(--r-sec) var(--r-sec));z-index:3;border-radius:0}
+  .fl--side img,.fl--bottom img,.fl--plan img{left:4%;right:auto;top:auto;bottom:0;width:92%;height:auto;margin:0;transform:translateY(var(--cut))}
+  .fl--side{--over:26px;--ar:1.42;--cut:15%} .fl--bottom{--over:22px;--ar:1.56;--cut:16%} .fl--plan{--over:24px;--ar:1.62;--cut:22%}
+  .sec--spill{margin-top:clamp(10px,1.5vw,18px)}
+  .hdr__in{grid-template-columns:auto 1fr} .hdr__nav{display:none}
+  .hero__grid{grid-template-columns:1fr} .hero__vis{height:460px;margin-top:10px}
+  .l1{left:0} .l2{left:12%} .l3{left:0} .l4{left:8%}
+  .g3,.kpis{grid-template-columns:1fr 1fr}
+  .split,.plan{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .hdr__in{min-height:72px;padding:12px 16px}
+  .g2,.g3{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpis .kpi{font-size:30px}
+  .hero__vis{height:300px;margin-top:22px}
+  .fl--hero{right:-25%;top:-79px;bottom:-138px;width:auto}
+  .leadc{width:178px;padding:11px} .leadc b{font-size:14px} .leadc i{width:34px;height:34px;font-size:15px}
+  .l1{left:0;top:0} .l2{left:7%;top:70px} .l3{left:0;top:140px} .l4{left:7%;top:210px}
+  .ncards{grid-template-columns:1fr}
+  .weeks{height:250px} .wk b{font-size:11px} .wk span{font-size:10px}
+  .fail{font-size:10.5px;padding:6px 9px}
+  .fstep{height:54px;padding:0 20px;font-size:13px}
+  .tbars{height:190px;gap:6px} .tb b{font-size:12px} .tb span{font-size:10px}
+  table{font-size:13px} th,td{padding:10px 6px}
+  th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  [data-a],.leadc,.fl__g{opacity:1!important;transform:none!important;animation:none!important}
+  .wk .other,.wk .ad,.tb div{transform:none!important;transition:none!important}
+  .fail{opacity:1!important}
+  .fstep{clip-path:none!important} .donut .s1{stroke-dasharray:186.3 377!important} .donut .s2{stroke-dasharray:190.7 377!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr"><div class="hdr__in">
+  <div class="hdr__soc">
+    <a href="https://t.me/korotaev_denis" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M19.8 4.4L16.9 18c-.2 1-.8 1.2-1.6.7l-4.4-3.2-2.1 2c-.2.2-.4.4-.8.4l.3-4.5 8.2-7.4c.4-.3-.1-.5-.5-.2L5.9 12.2l-4.4-1.4c-1-.3-1-1 .2-1.5L18.9 2.7c.8-.3 1.5.2.9 1.7Z" fill="currentColor"/></svg></a>
+    <a href="https://max.ru/u/f9LHodD0cOLcKLkeG8Hr_oFXFF0snzqnNOGgHN2cX0meUwSiovnBh1wb8xM" target="_blank" rel="noopener" aria-label="MAX"><svg viewBox="0 0 48 48" style="width:22px;height:22px"><path fill="currentColor" fill-rule="evenodd" d="M24 4.5C13.2 4.5 4.5 12.7 4.5 22.9c0 4.1 1.3 7.9 3.6 11L6.6 40c-.4 1.7 1.3 3.1 2.9 2.4l6.4-2.7c2.5 1.1 5.2 1.7 8.1 1.7 10.8 0 19.5-8.2 19.5-18.5S34.8 4.5 24 4.5Zm0 9.1c5.6 0 10.1 4.1 10.1 9.3 0 5.1-4.5 9.3-10.1 9.3-2.2 0-4.3-.7-6-1.9l-3.7 1.5.9-3.8c-.9-1.5-1.3-3.2-1.3-5.1 0-5.2 4.5-9.3 10.1-9.3Z"/></svg></a>
+  </div>
+  <div class="hdr__nav"><nav>
+    <a href="#itogi">Итоги</a><a href="#direct">Директ</a><a href="#vk">ВКонтакте</a><a href="#trafik">Трафик</a><a href="#plan">План</a>
+  </nav></div>
+</div></header>
+
+<!-- HERO -->
+<section class="hero" id="itogi" data-io>
+  <div class="wrap">
+    <div class="hero__grid">
+      <div>
+        <div class="period" data-a style="--d:.05s"><i><svg viewBox="0 0 40 40" aria-label="Яндекс Директ"><path d="M0 20a20 20 0 1 1 40 0 20 20 0 1 1-40 0z" fill="#1A4A7F"/><path fill-rule="evenodd" clip-rule="evenodd" d="M16.73 39.73a19.95 19.95 0 0 1-10.64-5.35l18.02-16.54-10.3 2.5a5.29 5.29 0 0 1-6.42-3.96 5.45 5.45 0 0 1 4.01-6.5l21.44-5.21a20 20 0 0 1-4.83 33.66c-.06-.71.01-1.45.26-2.17l3.4-10.14-14.94 13.71z" fill="url(#ydg)"/><defs><linearGradient id="ydg" x1="49.06" y1="2.53" x2="-19.41" y2="65.36" gradientUnits="userSpaceOnUse"><stop stop-color="#FFB800"/><stop offset="1" stop-color="#FFF11D"/></linearGradient></defs></svg></i><div><b>Яндекс Директ и VK Реклама</b><small>01–30.11.2026</small></div></div>
+        <h1 data-a style="--d:.12s">Milovini:<br>отчёт за <em>ноябрь</em></h1>
+        <p class="hero__desc" data-a style="--d:.22s">Свели вместе оба канала: Яндекс Директ и рекламу во ВКонтакте. Каждую продажу сверили с amoCRM — включая заказы, оформленные в переписке с менеджером.</p>
+      </div>
+      <div class="hero__vis">
+        <div class="fl fl--hero" style="--d:.25s"><div class="fl__g"><div class="fl__p" data-par="-0.05"><img src="../img/tall-pink.webp" alt="Букет с розами, гвоздиками и львиным зевом" width="1024" height="1536"></div></div></div>
+        <div class="leadc l1"><i style="background:#FC3F1D">Я</i><div><small>Яндекс Директ</small><b>146 090 ₽</b></div><em>×2,0</em></div>
+        <div class="leadc leadc--dark l2"><i style="background:var(--green);color:var(--dark)">₽</i><div><small>Продажи с рекламы</small><b>272 040 ₽</b></div><em>×2,4</em></div>
+        <div class="leadc l3"><i style="background:#0077FF">VK</i><div><small>ВКонтакте</small><b>125 950 ₽</b></div><em>×2,9</em></div>
+        <div class="leadc l4"><i style="background:#229ED9">✈</i><div><small>Оплата в переписке</small><b>Мессенджеры</b></div><em>67%</em></div>
+      </div>
+    </div>
+    <div class="kpis" data-io>
+      <div class="card card--green" data-a><div class="kpi" data-count="272040" data-suf=" ₽">272 040 ₽</div><div class="kpi-l">продажи с рекламы</div></div>
+      <div class="card card--dark" data-a><div class="kpi" data-count="2.36" data-dec="2" data-pre="×">×2,36</div><div class="kpi-l">окупаемость рекламы</div></div>
+      <div class="card" data-a><div class="kpi" data-count="83">83</div><div class="kpi-l">оплаченных заказа с рекламы</div></div>
+      <div class="card" data-a><div class="kpi" data-count="115200" data-suf=" ₽">115 200 ₽</div><div class="kpi-l">вложено в рекламу</div></div>
+      <div class="card" data-a><div class="kpi" data-count="1390" data-pre="≈" data-suf=" ₽">≈1 390 ₽</div><div class="kpi-l">реклама на одну продажу</div></div>
+      <div class="card" data-a><div class="kpi" data-count="58" data-suf="%">58%</div><div class="kpi-l">оставивших заявку на сайте купили</div></div>
+    </div>
+    <p class="small">Расход с НДС. Продажи — оплаченные заказы в amoCRM за 1–30 ноября.</p>
+  </div>
+</section>
+
+<!-- КАК СЧИТАЕМ -->
+<section class="sec sec--grey sec--spill" data-io>
+  <div class="wrap split">
+    <div>
+      <span class="tag" data-a>Как считаем</span>
+      <h2 class="h2" data-a style="--d:.08s">Каждую продажу <em>сверили с amoCRM</em></h2>
+      <p class="lead" data-a style="--d:.14s">Метки рекламы теряются, когда человек уходит с сайта в мессенджер. Поэтому продажи мы считаем не по меткам, а по самим сделкам.</p>
+      <div class="ncards mt">
+        <div class="ncard" data-a style="--d:.12s"><span class="num">01</span><p>Директ: заявки с сайта. <span>По телефону из заявки находим все сделки человека, в том числе заказ, оформленный в WhatsApp.</span></p></div>
+        <div class="ncard" data-a style="--d:.2s"><span class="num">02</span><p>ВКонтакте: признаки рекламы в переписке. <span>Чат-бот «Начать», кнопка «Начать» из объявления, закрытая группа рассылки — туда попадают только по рекламной ссылке.</span></p></div>
+        <div class="ncard" data-a style="--d:.28s"><span class="num">03</span><p>Длинный цикл тоже реклама. <span>Если человек пришёл с рекламы раньше, а купил в ноябре, это продажа с рекламы.</span></p></div>
+        <div class="ncard" data-a style="--d:.36s"><span class="num">04</span><p>Реальная отдача выше. <span>Кто увидел рекламу и сразу написал в мессенджер мимо сайта, пока не учтён.</span></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="fl fl--side" style="--d:.15s"><div class="fl__g"><div class="fl__p" data-par="-0.04"><img src="../img/pastel.webp" alt="Букет с розами, ранункулюсами и дельфиниумом" width="1322" height="1190" loading="lazy"></div></div></div>
+</section>
+
+<!-- DIRECT -->
+<section class="sec sec--dark" id="direct" data-io>
+  <div class="wrap">
+    <span class="tag" data-a>Яндекс Директ</span>
+    <h2 class="h2" data-a style="--d:.08s">Больше половины оставивших заявку <em>купили букет</em></h2>
+    <p class="lead" data-a style="--d:.14s">В прошлом отчёте покупал каждый третий, в ноябре — 43 человека из 74. Реклама стала точнее: бюджет ушёл в поиск, где люди уже ищут, где купить цветы.</p>
+    <div class="funnel" data-io>
+      <div class="fstep" style="--w:100%;--d:.1s;background:#fff">Кликов по рекламе <b>1 507</b></div>
+      <div class="fstep" style="--w:75%;--d:.35s;background:var(--green)">Оставили заявку на сайте <b>80</b></div>
+      <div class="fstep" style="--w:56%;--d:.6s;background:var(--green-t)">Купили <b>43</b></div>
+    </div>
+    <div class="sales-conv"><h3 class="h3 mt" data-a>Реальная конверсия в покупку</h3>
+    <div class="grid g3" style="margin-top:14px" data-io>
+      <div class="card card--glass" data-a style="--d:.05s"><div class="kpi" data-count="5.3" data-dec="1" data-suf="%">5,3%</div><div class="kpi-l">кликов становятся заявкой</div></div>
+      <div class="card card--green" data-a style="--d:.12s"><div class="kpi" data-count="58" data-suf="%">58%</div><div class="kpi-l">людей с заявкой покупают</div></div>
+      <div class="card card--glass" data-a style="--d:.19s"><div class="kpi" data-count="2.9" data-dec="1" data-suf="%">2,9%</div><div class="kpi-l">кликов по рекламе заканчиваются оплатой</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="fl fl--bottom" style="--d:.2s"><div class="fl__g"><div class="fl__p" data-par="-0.05"><img src="../img/hydrangea.webp" alt="Букет голубых гортензий" width="1378" height="1141" loading="lazy"></div></div></div>
+</section>
+
+<section class="sec sec--light" data-io>
+  <div class="wrap grid g2">
+    <div class="card" data-a>
+      <h3 class="h3">Где клиент оплатил</h3>
+      <p class="lead" style="margin-top:8px">Две трети денег по заявкам сайта приходят из переписки: человек оставляет заявку, а заказ оформляет с менеджером в WhatsApp.</p>
+      <div style="display:flex;align-items:center;gap:28px;margin-top:24px;flex-wrap:wrap" data-io>
+        <svg class="donut" viewBox="0 0 180 180"><circle cx="90" cy="90" r="60" stroke="#F4F4F4"/><circle class="s1" cx="90" cy="90" r="60" stroke="#CEFE46" style="stroke-dasharray:137.1 377 !important"/><circle class="s2" cx="90" cy="90" r="60" stroke="#202020" style="stroke-dasharray:239.9 377 !important;stroke-dashoffset:-137.1"/><text x="90" y="92" text-anchor="middle" font-size="30" font-weight="700" fill="#202020" font-family="Inter Tight">44</text><text x="90" y="114" text-anchor="middle" font-size="12" fill="rgba(0,0,0,.45)" font-family="Inter Tight">оплаты</text></svg>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div><b style="font-size:16px"><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--green);margin-right:8px"></i>На сайте</b><div class="kpi-l" style="margin-top:4px">16 оплат · 48 520 ₽</div></div>
+          <div><b style="font-size:16px"><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--dark);margin-right:8px"></i>В мессенджере</b><div class="kpi-l" style="margin-top:4px">28 оплат · 97 570 ₽</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid" style="align-content:start" data-io>
+      <div data-a style="--d:.05s"><h3 class="h3">Окупаемость Директа</h3><p class="lead" style="margin-top:8px">1–30 ноября, продажи по заявкам с сайта.</p></div>
+      <div class="card" data-a style="--d:.12s"><div class="kpi" data-count="71899" data-suf=" ₽">71 899 ₽</div><div class="kpi-l">вложено в рекламу</div></div>
+      <div class="card card--green" data-a style="--d:.2s"><div class="kpi" data-count="146090" data-suf=" ₽">146 090 ₽</div><div class="kpi-l">продажи по заявкам с сайта, это ×2,03 к вложениям</div></div>
+      <div class="card card--dark" data-a style="--d:.28s"><div class="kpi" data-count="1630" data-pre="≈" data-suf=" ₽">≈1 630 ₽</div><div class="kpi-l">реклама на одну продажу при среднем чеке 3 320 ₽</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--grey" data-io>
+  <div class="wrap">
+    <span class="tag" data-a>Сравнение</span>
+    <h2 class="h2" data-a style="--d:.08s">Клик дороже, <em>а продаж больше</em></h2>
+    <p class="lead" data-a style="--d:.14s">Мы перенесли бюджет в поиск: клик стал дороже, зато приходят люди, которые уже выбирают, где купить. Покупают чаще, и одна продажа обходится дешевле.</p>
+    <div class="card mt tablewrap" data-a style="--d:.2s">
+      <table>
+        <tr><th>Показатель</th><th>Прошлый отчёт</th><th>Ноябрь</th></tr>
+        <tr><td>Цена клика</td><td>21 ₽</td><td>48 ₽</td></tr>
+        <tr><td>CTR объявлений</td><td>4,19%</td><td><b>7,58%</b></td></tr>
+        <tr class="hl"><td>Заявки с сайта</td><td>47</td><td><b>80</b></td></tr>
+        <tr class="hl"><td>Заявка → покупка</td><td>36%</td><td><b>58%</b></td></tr>
+        <tr class="hl"><td>Продажи по заявкам сайта</td><td>59 605 ₽</td><td><b>146 090 ₽</b></td></tr>
+        <tr class="hl"><td>Окупаемость</td><td>×1,85</td><td><b>×2,03</b></td></tr>
+        <tr><td>Реклама на одну продажу</td><td>≈1 790 ₽</td><td><b>≈1 630 ₽</b></td></tr>
+        <tr><td>Средний чек</td><td>3 310 ₽</td><td>3 320 ₽</td></tr>
+      </table>
+      <p class="small">Прошлый отчёт: 16.09–03.11.2026, продажи с 7 октября. Ноябрь — 4 недели, поэтому сравниваем доли и цены.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VK -->
+<section class="sec sec--dark" id="vk" data-io>
+  <div class="wrap">
+    <span class="tag" data-a>ВКонтакте</span>
+    <h2 class="h2" data-a style="--d:.08s">Реклама во ВКонтакте окупилась <em>почти втрое</em></h2>
+    <p class="lead" data-a style="--d:.14s">Сверили каждую покупку из сообщения сообщества с перепиской и рассылкой Senler. Человек с рекламы — тот, кто прошёл чат-бот «Начать», нажал «Начать» в объявлении или попал в закрытую группу рассылки.</p>
+    <div class="grid g3 mt">
+      <div class="card card--glass" data-a style="--d:.1s"><div class="kpi" style="color:var(--green)" data-count="43301" data-suf=" ₽">43 301 ₽</div><div class="kpi-l">вложено в рекламу во ВКонтакте</div></div>
+      <div class="card card--glass" data-a style="--d:.18s"><div class="kpi" style="color:var(--green)" data-count="125950" data-suf=" ₽">125 950 ₽</div><div class="kpi-l">продажи клиентам с рекламы, ×2,9 к вложениям</div></div>
+      <div class="card card--glass" data-a style="--d:.26s"><div class="kpi" style="color:var(--green)" data-count="26">26</div><div class="kpi-l">новых покупателей, ≈1 670 ₽ рекламы на каждого</div></div>
+    </div>
+    <div class="card mt tablewrap" data-a style="--d:.3s;color:var(--dark)">
+      <table>
+        <tr><th>Покупатели из ВКонтакте, ноябрь</th><th>Оплат</th><th>Сумма</th></tr>
+        <tr class="hl"><td><b>С рекламы, новые в ноябре</b></td><td>26</td><td><b>81 696 ₽</b></td></tr>
+        <tr class="hl"><td><b>С рекламы раньше, купили в ноябре</b></td><td>13</td><td><b>44 254 ₽</b></td></tr>
+        <tr><td>Из каталога товаров</td><td>7</td><td>26 460 ₽</td></tr>
+        <tr><td>Написали сами</td><td>12</td><td>41 485 ₽</td></tr>
+        <tr><td><b>Всего из ВКонтакте</b></td><td><b>58</b></td><td><b>193 895 ₽</b></td></tr>
+      </table>
+      <p class="small">Подписчик рассылки обходится в ≈390 ₽: в Senler за ноябрь пришло 112 новых подписчиков. Статистика самой VK Рекламы видит только часть из них.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRAFFIC -->
+<section class="sec sec--light" id="trafik" data-io>
+  <div class="wrap">
+    <span class="tag" data-a>Сайт</span>
+    <h2 class="h2" data-a style="--d:.08s">Трафик стал <em>чище</em></h2>
+    <p class="lead" data-a style="--d:.14s">Заходы с рекламы Яндекса по неделям. В начале ноября — пик перед праздниками, дальше ровно 340–350 заходов в неделю.</p>
+    <div class="card mt" data-a style="--d:.2s">
+      <div class="weeks" data-io>
+        <div class="wk" style="--d:.0s"><b>576</b><div class="ad" style="height:95.2%"></div><span>05.10</span></div>
+        <div class="wk wk--fail" style="--d:.08s"><div class="fail" style="position:relative;bottom:auto;margin-bottom:8px">Сбой Яндекса</div><b>71</b><div class="ad" style="height:11.7%"></div><span>12.10</span></div>
+        <div class="wk" style="--d:.16s"><b>406</b><div class="ad" style="height:67.1%"></div><span>19.10</span></div>
+        <div class="wk" style="--d:.24s"><b>298</b><div class="ad" style="height:49.3%"></div><span>26.10</span></div>
+        <div class="wk" style="--d:.32s"><b>605</b><div class="ad" style="height:100%"></div><span>02.11</span></div>
+        <div class="wk" style="--d:.4s"><b>341</b><div class="ad" style="height:56.4%"></div><span>09.11</span></div>
+        <div class="wk" style="--d:.48s"><b>351</b><div class="ad" style="height:58%"></div><span>16.11</span></div>
+        <div class="wk" style="--d:.56s"><b>340</b><div class="ad" style="height:56.2%"></div><span>23.11</span></div>
+      </div>
+      <div class="legend"><span><i style="background:var(--green)"></i>Заходы с рекламы Яндекса</span><span><i style="background:#FC3F1D"></i>Сбой дата-центров Яндекса</span></div>
+    </div>
+    <div class="card mt" data-a style="--d:.2s;position:relative;z-index:3">
+      <h3 class="h3">Сколько времени проводят на сайте</h3>
+      <div class="tbars" data-io>
+        <div class="tb tb--junk"><b>36%</b><div style="--h:100%;--d:0s"></div><span>до 10 сек<br>было 42%</span></div>
+        <div class="tbsep"></div>
+        <div class="tb"><b>36%</b><div style="--h:100%;--d:.15s;background:var(--green)"></div><span>10–30 сек</span></div>
+        <div class="tb"><b>9%</b><div style="--h:25%;--d:.25s;background:var(--dark)"></div><span>30 сек – 1 мин</span></div>
+        <div class="tb"><b>8%</b><div style="--h:22%;--d:.35s;background:var(--dark)"></div><span>1–2 мин</span></div>
+        <div class="tb"><b>11%</b><div style="--h:31%;--d:.45s;background:var(--dark)"></div><span>больше 2 мин</span></div>
+      </div>
+      <p class="lead" style="margin-top:22px">Случайных заходов стало меньше: <b>36% вместо 42%</b>. Среднее время на сайте выросло с 51 до 73 секунд, а оплат через корзину сайта — с 5 в октябре до 15 в ноябре.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--grey" data-io>
+  <div class="wrap">
+    <span class="tag" data-a>Итог по каналам</span>
+    <h2 class="h2" data-a style="--d:.08s">Ноябрь целиком</h2>
+    <div class="card mt tablewrap" data-a style="--d:.2s">
+      <table>
+        <tr><th>Канал</th><th>Вложено</th><th>Продажи с рекламы</th><th>Окупаемость</th></tr>
+        <tr><td>Яндекс Директ</td><td>71 899 ₽</td><td>146 090 ₽</td><td><b>×2,03</b></td></tr>
+        <tr><td>ВКонтакте</td><td>43 301 ₽</td><td>125 950 ₽</td><td><b>×2,91</b></td></tr>
+        <tr class="hl"><td><b>Вместе</b></td><td><b>115 200 ₽</b></td><td><b>272 040 ₽</b></td><td><b>×2,36</b></td></tr>
+      </table>
+      <p class="small">Реклама дала 30% всей выручки магазина за ноябрь.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="sec sec--grey" id="plan" data-io>
+  <div class="wrap">
+    <span class="tag" data-a>Точки роста</span>
+    <h2 class="h2" data-a style="--d:.08s">План <em>на декабрь</em></h2>
+    <p class="lead" data-a style="--d:.14s">Декабрь — главный сезон: Новый год, корпоративы, подарки. Задача — увидеть все продажи с рекламы и вложить бюджет туда, где продажа дешевле.</p>
+    <div class="plan mt">
+      <div class="steps">
+        <div class="card card--dark step" data-a style="--d:.05s"><span class="num">01</span><div><h3 class="h3">Подмена номера и мессенджеров</h3><p class="lead">Сервис, который ставит на сайт свой номер и ссылки на WhatsApp и Telegram с меткой источника. Каждое обращение с рекламы попадёт в amoCRM с кампанией и запросом.</p></div></div>
+        <div class="card step" data-a style="--d:.1s"><span class="num">02</span><div><h3 class="h3">Рассылки по базе к сезону</h3><p class="lead">В Senler 3 600 подписчиков, а последняя рассылка была в марте. Подписчики покупают: в ноябре базе прошлых месяцев продали на 44 тыс. ₽ без рассылок. К Новому году — серия рассылок с подборками.</p></div></div>
+        <div class="card step" data-a style="--d:.15s"><span class="num">03</span><div><h3 class="h3">Заявка не теряется</h3><p class="lead">Менеджеры связывают заявку с сайта со сделкой из мессенджера, а не закрывают её. Тогда отчёт о продажах собирается без ручной сверки.</p></div></div>
+        <div class="card step" data-a style="--d:.2s"><span class="num">04</span><div><h3 class="h3">Объём к сезону</h3><p class="lead">Возвращаем рекламную сеть Яндекса с чистым списком площадок, чтобы добрать заходов без мусорного трафика.</p></div></div>
+        <div class="card step" data-a style="--d:.25s"><span class="num">05</span><div><h3 class="h3">Средний чек</h3><p class="lead">3 320 ₽ — пока на уровне прошлого отчёта. Допродажа к букету: открытка, сладости, ваза, новогодние композиции.</p></div></div>
+        <div class="card step" data-a style="--d:.3s"><span class="num">06</span><div><h3 class="h3">Метки в рекламе ВКонтакте</h3><p class="lead">Передаём метку объявления в ссылку подписки, чтобы видеть, какое объявление приводит покупателей, а не только подписчиков.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fl fl--plan" style="--d:.15s"><div class="fl__g"><div class="fl__p" data-par="-0.04"><img src="../img/roses.webp" alt="Букет розовых пионовидных роз" width="1363" height="1154" loading="lazy"></div></div></div>
+</section>
+
+<section class="final" data-io>
+  <div class="wrap final__in">
+    <span class="tag" data-a style="background:rgba(255,255,255,.1);color:#fff">Итог</span>
+    <h2 class="h2" data-a style="--d:.08s">Реклама окупается <em>×2,36</em>, к сезону масштабируем</h2>
+    <p class="lead" data-a style="--d:.14s;margin:0 auto">272 тыс. ₽ продаж с рекламы за месяц. Дальше — видим все обращения и работаем с базой к праздникам.</p>
+  </div>
+</section>
+
+<footer class="wrap foot"><span>TargetFactory · отчёт для Milovini · ноябрь 2026</span><span>Источники: Яндекс Директ, Яндекс Метрика, VK Реклама, Senler, amoCRM. <a href="../">Прошлый отчёт</a></span></footer>
+
+<script>
+(function(){
+  var fmt=function(n,dec){var s=dec?n.toFixed(dec).replace('.',','):Math.round(n).toString();var p=s.split(',');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return p.join(',')};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(el){
+    var to=+el.dataset.count, dec=+(el.dataset.dec||0), pre=el.dataset.pre||'', suf=el.dataset.suf||'', t0=null, dur=1600;
+    if(reduce){el.textContent=pre+fmt(to,dec)+suf;return}
+    function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(to*e,dec)+suf;if(p<1)requestAnimationFrame(step)}
+    el.textContent=pre+fmt(0,dec)+suf; requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return; var el=e.target; el.classList.add('in');
+    // считаем только свои цифры: вложенные блоки с data-io запускаются, когда сами появятся на экране
+    el.querySelectorAll('[data-count]').forEach(function(c){
+      if(c.dataset.done)return;
+      var own=c.parentElement.closest('[data-io]'); if(own!==el && el.contains(own))return;
+      c.dataset.done=1; count(c);
+    });
+    io.unobserve(el);
+  })},{threshold:0,rootMargin:'0px 0px -12% 0px'});
+  document.querySelectorAll('[data-io]').forEach(function(s){io.observe(s)});
+  document.querySelectorAll('[data-a]').forEach(function(a){if(!a.closest('[data-io]'))io.observe(a)});
+
+  // лёгкий параллакс букетов
+  var par=[].slice.call(document.querySelectorAll('[data-par]'));
+  if(!reduce && par.length && !matchMedia('(max-width:980px)').matches){
+    var tick=false;
+    function upd(){tick=false;var vh=innerHeight;par.forEach(function(b){var r=b.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;var c=(r.top+r.height/2-vh/2);b.style.transform='translate3d(0,'+(c*+b.dataset.par).toFixed(1)+'px,0)'})}
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+    addEventListener('resize',upd); upd();
+  }
+})();
+</script>
+</body>
+</html>
