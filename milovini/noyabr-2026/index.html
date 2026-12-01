@@ -253,7 +253,7 @@ ul.clean li:before{content:'✦';position:absolute;left:0;top:1px;font-size:11px
     <a href="https://max.ru/u/f9LHodD0cOLcKLkeG8Hr_oFXFF0snzqnNOGgHN2cX0meUwSiovnBh1wb8xM" target="_blank" rel="noopener" aria-label="MAX"><svg viewBox="0 0 48 48" style="width:22px;height:22px"><path fill="currentColor" fill-rule="evenodd" d="M24 4.5C13.2 4.5 4.5 12.7 4.5 22.9c0 4.1 1.3 7.9 3.6 11L6.6 40c-.4 1.7 1.3 3.1 2.9 2.4l6.4-2.7c2.5 1.1 5.2 1.7 8.1 1.7 10.8 0 19.5-8.2 19.5-18.5S34.8 4.5 24 4.5Zm0 9.1c5.6 0 10.1 4.1 10.1 9.3 0 5.1-4.5 9.3-10.1 9.3-2.2 0-4.3-.7-6-1.9l-3.7 1.5.9-3.8c-.9-1.5-1.3-3.2-1.3-5.1 0-5.2 4.5-9.3 10.1-9.3Z"/></svg></a>
   </div>
   <div class="hdr__nav"><nav>
-    <a href="#itogi">Итоги</a><a href="#direct">Директ</a><a href="#vk">ВКонтакте</a><a href="#trafik">Трафик</a><a href="#plan">План</a>
+    <a href="#itogi">Итоги</a><a href="#direct">Директ</a><a href="#vk">ВКонтакте</a><a href="#trafik">Трафик</a><a href="#chek">Средний чек</a><a href="#plan">План</a>
   </nav></div>
 </div></header>
 
@@ -445,6 +445,29 @@ ul.clean li:before{content:'✦';position:absolute;left:0;top:1px;font-size:11px
   </div>
 </section>
 
+<!-- AVG CHECK -->
+<section class="sec sec--dark" id="chek" data-io>
+  <div class="wrap">
+    <span class="tag" data-a>Главная точка роста</span>
+    <h2 class="h2" data-a style="--d:.08s">Средний чек — <em>самый сильный рычаг</em></h2>
+    <p class="lead" data-a style="--d:.14s">Сейчас заказ с рекламы в среднем стоит 3 280 ₽, и в эту сумму входит доставка. Посчитали, сколько принесли бы те же 83 заказа за ноябрь при более высоком чеке — рекламный бюджет не меняется.</p>
+    <div class="grid g3 mt">
+      <div class="card card--glass" data-a style="--d:.1s"><div class="kpi">3 280 ₽</div><div class="kpi-l">сейчас: 272 тыс. ₽ продаж, окупаемость ×2,36</div></div>
+      <div class="card card--glass" data-a style="--d:.18s"><div class="kpi" style="color:var(--green)">4 500 ₽</div><div class="kpi-l">374 тыс. ₽ продаж, окупаемость ×3,24</div></div>
+      <div class="card card--green" data-a style="--d:.26s"><div class="kpi">5 000 ₽</div><div class="kpi-l">415 тыс. ₽ продаж, окупаемость ×3,6 — на 143 тыс. ₽ больше</div></div>
+    </div>
+    <div class="card mt tablewrap" data-a style="--d:.3s;color:var(--dark)">
+      <table>
+        <tr><th>Средний чек</th><th>Яндекс Директ · 44 заказа</th><th>ВКонтакте · 39 заказов</th><th>Вместе</th></tr>
+        <tr><td>3 280 ₽ — сейчас</td><td>144 тыс. ₽ · ×2,0</td><td>128 тыс. ₽ · ×2,95</td><td>272 тыс. ₽ · ×2,36</td></tr>
+        <tr class="hl"><td><b>4 500 ₽</b></td><td>198 тыс. ₽ · <b>×2,75</b></td><td>176 тыс. ₽ · <b>×4,05</b></td><td><b>374 тыс. ₽ · ×3,24</b></td></tr>
+        <tr class="hl"><td><b>5 000 ₽</b></td><td>220 тыс. ₽ · <b>×3,06</b></td><td>195 тыс. ₽ · <b>×4,5</b></td><td><b>415 тыс. ₽ · ×3,6</b></td></tr>
+      </table>
+      <p class="small">Расчёт при тех же заказах и тех же вложениях: 71 899 ₽ в Директ и 43 301 ₽ во ВКонтакте. Каждые +1 000 ₽ к чеку — это ≈83 тыс. ₽ выручки в месяц без увеличения рекламного бюджета.</p>
+    </div>
+  </div>
+</section>
+
 <!-- PLAN -->
 <section class="sec sec--grey" id="plan" data-io>
   <div class="wrap">
@@ -454,11 +477,12 @@ ul.clean li:before{content:'✦';position:absolute;left:0;top:1px;font-size:11px
     <div class="plan mt">
       <div class="steps">
         <div class="card card--dark step" data-a style="--d:.05s"><span class="num">01</span><div><h3 class="h3">Подмена номера и мессенджеров</h3><p class="lead">Сервис, который ставит на сайт свой номер и ссылки на WhatsApp и Telegram с меткой источника. Каждое обращение с рекламы попадёт в amoCRM с кампанией и запросом.</p></div></div>
-        <div class="card step" data-a style="--d:.1s"><span class="num">02</span><div><h3 class="h3">Рассылки по базе к сезону</h3><p class="lead">В Senler 3 600 подписчиков, а последняя рассылка была в марте. Подписчики покупают: в ноябре базе прошлых месяцев продали на 44 тыс. ₽ без рассылок. К Новому году — серия рассылок с подборками.</p></div></div>
+        
+        <div class="card card--green step" data-a style="--d:.1s"><span class="num">02</span><div><h3 class="h3">Средний чек</h3><p class="lead">Вместо одного букета в бюджет клиента предлагаем три: например, 2 800, 3 300 и 3 900 ₽ — многие доплачивают 500–700 ₽ за букет пышнее и больше. К букету — Рафаэлло, мягкая игрушка, сладкие подарки. Открытка остаётся в подарок.</p></div></div>
         <div class="card step" data-a style="--d:.15s"><span class="num">03</span><div><h3 class="h3">Заявка не теряется</h3><p class="lead">Менеджеры связывают заявку с сайта со сделкой из мессенджера, а не закрывают её. Тогда отчёт о продажах собирается без ручной сверки.</p></div></div>
         <div class="card step" data-a style="--d:.2s"><span class="num">04</span><div><h3 class="h3">Объём к сезону</h3><p class="lead">Возвращаем рекламную сеть Яндекса с чистым списком площадок, чтобы добрать заходов без мусорного трафика.</p></div></div>
-        <div class="card step" data-a style="--d:.25s"><span class="num">05</span><div><h3 class="h3">Средний чек</h3><p class="lead">3 320 ₽ — пока на уровне прошлого отчёта. Допродажа к букету: открытка, сладости, ваза, новогодние композиции.</p></div></div>
-        <div class="card step" data-a style="--d:.3s"><span class="num">06</span><div><h3 class="h3">Метки в рекламе ВКонтакте</h3><p class="lead">Передаём метку объявления в ссылку подписки, чтобы видеть, какое объявление приводит покупателей, а не только подписчиков.</p></div></div>
+        
+        <div class="card step" data-a style="--d:.3s"><span class="num">05</span><div><h3 class="h3">Метки в рекламе ВКонтакте</h3><p class="lead">Передаём метку объявления в ссылку подписки, чтобы видеть, какое объявление приводит покупателей, а не только подписчиков.</p></div></div>
       </div>
     </div>
   </div>
@@ -469,7 +493,7 @@ ul.clean li:before{content:'✦';position:absolute;left:0;top:1px;font-size:11px
   <div class="wrap final__in">
     <span class="tag" data-a style="background:rgba(255,255,255,.1);color:#fff">Итог</span>
     <h2 class="h2" data-a style="--d:.08s">Реклама окупается <em>×2,36</em>, к сезону масштабируем</h2>
-    <p class="lead" data-a style="--d:.14s;margin:0 auto">272 тыс. ₽ продаж с рекламы за месяц. Дальше — видим все обращения и работаем с базой к праздникам.</p>
+    <p class="lead" data-a style="--d:.14s;margin:0 auto">272 тыс. ₽ продаж с рекламы за месяц. Дальше — видим все обращения и поднимаем средний чек: при 5 000 ₽ та же реклама дала бы 415 тыс. ₽.</p>
   </div>
 </section>
 
