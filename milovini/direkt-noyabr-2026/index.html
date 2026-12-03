@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Milovini — Директ, ноябрь</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--dark:#202020;--green:#CEFE46;--green-t:#7FA01F;--light:#F4F4F4;--line:#E4E4E4;--muted:#777}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;color:#111;font-size:10.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:16mm 16mm 14mm;position:relative;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.foot{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--muted)}
+.cover{background:var(--dark);color:#fff;border-radius:7mm;padding:11mm 11mm 10mm;margin-bottom:8mm}
+.tag{display:inline-block;background:var(--green);color:#111;font-weight:600;font-size:8.5pt;padding:1.2mm 3.2mm;border-radius:10mm;margin-bottom:6mm}
+h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:25pt;line-height:1.08;letter-spacing:-.02em}
+.cover p{color:rgba(255,255,255,.72);margin-top:4mm;font-size:11pt;max-width:150mm}
+h2{font-family:"Inter Tight",Inter,sans-serif;font-size:15pt;font-weight:700;letter-spacing:-.01em;margin:0 0 3.5mm}
+h2 .n{color:var(--green-t);margin-right:2mm}
+section{margin-bottom:8mm}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.kpi{background:var(--light);border-radius:4mm;padding:4mm 4mm 3.5mm}
+.kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:17pt;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.kpi span{font-size:8.5pt;color:var(--muted)}
+.kpi.g{background:var(--green)} .kpi.g span{color:#333}
+.kpi.d{background:var(--dark);color:#fff} .kpi.d span{color:rgba(255,255,255,.65)}
+table{width:100%;border-collapse:collapse;font-size:9.5pt}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:8.5pt;padding:1.6mm 2mm;border-bottom:1px solid #ccc}
+td{padding:1.8mm 2mm;border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.hl td{font-weight:600;background:#F6FDE0}
+tr.tot td{font-weight:600;border-bottom:none;border-top:1px solid #bbb}
+.bar{height:2.4mm;background:var(--line);border-radius:2mm;overflow:hidden;width:38mm;display:inline-block;vertical-align:middle}
+.bar i{display:block;height:100%;background:#202020;border-radius:2mm}
+tr.hl .bar i{background:#9BC41F}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.note{font-size:8.5pt;color:var(--muted);margin-top:2mm}
+.box{border-radius:5mm;padding:5mm 5.5mm;background:var(--light)}
+.box h3{font-size:11pt;margin-bottom:1.5mm}
+.loss{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.loss .box{background:#fff;border:1px solid var(--line)}
+.loss .big{font-family:"Inter Tight",Inter,sans-serif;font-size:19pt;font-weight:700;line-height:1.05;margin-bottom:1.5mm}
+.loss p{font-size:9pt;color:#333}
+.leak{background:var(--dark);color:#fff;border-radius:5mm;padding:6mm;margin-bottom:5mm}
+.leak h3{font-size:12.5pt;margin-bottom:2mm}
+.leak p{color:rgba(255,255,255,.78);font-size:9.6pt}
+.leak .flow{display:flex;flex-wrap:wrap;row-gap:2mm;align-items:center;gap:2mm;margin:4mm 0 3.5mm;font-size:9pt}
+.leak .flow span{background:rgba(255,255,255,.1);padding:1.6mm 3mm;border-radius:10mm;white-space:nowrap}
+.leak .flow span.x{background:#FF6B4A;color:#111;font-weight:600}
+.leak .flow em{font-style:normal;color:rgba(255,255,255,.45)}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:9mm 1fr;gap:3mm;padding:3.2mm 0;border-bottom:1px solid var(--line)}
+ol.steps li:last-child{border-bottom:none}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:13pt;color:var(--green-t)}
+ol.steps b{display:block;font-size:10.5pt;margin-bottom:.6mm}
+ol.steps p{font-size:9.4pt;color:#333}
+
+@media screen{
+ html{background:#DBDBDB}
+ body{padding:24px 16px}
+ .page{width:auto;height:auto;max-width:880px;margin:0 auto 24px;background:#fff;border-radius:28px;padding:40px 40px 56px;overflow:visible}
+ .foot{bottom:22px;left:40px;right:40px}
+}
+@media screen and (max-width:700px){
+ body{padding:12px 10px}
+ .page{padding:22px 18px 48px;border-radius:20px}
+ .foot{left:18px;right:18px}
+ .cover{padding:26px 20px}
+ h1{font-size:24px}
+ .kpis{grid-template-columns:1fr 1fr}
+ .two,.loss{grid-template-columns:1fr}
+ table{font-size:12px} th,td{padding:6px 4px}
+ .bar{display:none}
+ .leak .flow{flex-wrap:wrap}
+}
+</style></head><body>
+
+<div class="page">
+  <div class="cover">
+    <span class="tag">Milovini · Яндекс Директ · ноябрь 2026</span>
+    <h1>Директ даёт 72% трафика<br>и обращение за 1 357 ₽</h1>
+    <p>Итоги месяца: откуда приходят люди, сколько стоит обращение и продажа, и где мы теряем клиентов — на звонках и в мессенджерах.</p>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>Главные цифры</h2>
+    <div class="kpis">
+      <div class="kpi"><b>19 881</b><span>показов</span></div>
+      <div class="kpi"><b>1 507</b><span>кликов · CTR 7,6%</span></div>
+      <div class="kpi"><b>47,7 ₽</b><span>цена клика</span></div>
+      <div class="kpi d"><b>71 899 ₽</b><span>расход с НДС</span></div>
+      <div class="kpi"><b>34,5%</b><span>отказов</span></div>
+      <div class="kpi"><b>1 мин 10 с</b><span>время на сайте</span></div>
+      <div class="kpi g"><b>53</b><span>обращения</span></div>
+      <div class="kpi g"><b>1 357 ₽</b><span>цена обращения</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Откуда приходят на сайт</h2>
+    <table>
+      <tr><th>Источник</th><th class="r">Заходы</th><th class="r">Доля</th><th></th><th class="r">Отказы</th><th class="r">Время</th><th class="r">Формы</th></tr>
+      <tr class="hl"><td>Яндекс Директ</td><td class="r">1 649</td><td class="r">71,6%</td><td><span class="bar"><i style="width:71.6%"></i></span></td><td class="r">34,5%</td><td class="r">1:10</td><td class="r">40</td></tr>
+      <tr><td>Прямые заходы</td><td class="r">370</td><td class="r">16,1%</td><td><span class="bar"><i style="width:16.1%"></i></span></td><td class="r">49,5%</td><td class="r">1:50</td><td class="r">15</td></tr>
+      <tr><td>Поиск (Яндекс, Google)</td><td class="r">153</td><td class="r">6,6%</td><td><span class="bar"><i style="width:6.6%"></i></span></td><td class="r">15,0%</td><td class="r">4:41</td><td class="r">10</td></tr>
+      <tr><td>Внутренние переходы</td><td class="r">97</td><td class="r">4,2%</td><td><span class="bar"><i style="width:4.2%"></i></span></td><td class="r">20,6%</td><td class="r">2:03</td><td class="r">4</td></tr>
+      <tr><td>Ссылки (2ГИС и др.)</td><td class="r">19</td><td class="r">0,8%</td><td><span class="bar"><i style="width:0.8%"></i></span></td><td class="r">15,8%</td><td class="r">1:49</td><td class="r">0</td></tr>
+      <tr><td>Прочая реклама и соцсети</td><td class="r">15</td><td class="r">0,7%</td><td><span class="bar"><i style="width:0.7%"></i></span></td><td class="r">—</td><td class="r">—</td><td class="r">2</td></tr>
+      <tr class="tot"><td>Всего</td><td class="r">2 303</td><td class="r">100%</td><td></td><td class="r">34,8%</td><td class="r">1:35</td><td class="r">71</td></tr>
+    </table>
+    <p class="note">Данные Яндекс Метрики, 1–30 ноября, атрибуция по последнему значимому переходу.</p>
+  </section>
+
+  <div class="foot"><span>TargetFactory · отчёт для Milovini</span><span>1 / 2</span></div>
+</div>
+
+<div class="page">
+  <section>
+    <h2><span class="n">03</span>Обращения и продажи</h2>
+    <div class="two">
+      <table>
+        <tr><th>Обращения из Директа</th><th class="r">Кол-во</th><th class="r">Цена</th></tr>
+        <tr><td>Форма на сайте</td><td class="r">40</td><td class="r">1 797 ₽</td></tr>
+        <tr><td>Клик по телефону</td><td class="r">7</td><td class="r">—</td></tr>
+        <tr><td>Клик по мессенджеру</td><td class="r">6</td><td class="r">—</td></tr>
+        <tr class="tot"><td>Всего</td><td class="r">53</td><td class="r">1 357 ₽</td></tr>
+      </table>
+      <table>
+        <tr><th>Цена формы по кампаниям</th><th class="r">За форму</th></tr>
+        <tr class="hl"><td>Поиск + РСЯ</td><td class="r">854 ₽</td></tr>
+        <tr><td>Конкуренты</td><td class="r">1 879 ₽</td></tr>
+        <tr><td>Поиск</td><td class="r">2 211 ₽</td></tr>
+      </table>
+    </div>
+    <div class="kpis" style="margin-top:5mm">
+      <div class="kpi g"><b>39</b><span>новых покупателей из заявок с сайта</span></div>
+      <div class="kpi"><b>1 840–3 300 ₽</b><span>стоимость нового покупателя</span></div>
+      <div class="kpi"><b>≈4 000 ₽</b><span>средний чек</span></div>
+      <div class="kpi d"><b>≈6 100 ₽</b><span>выручка с клиента за всё время</span></div>
+    </div>
+    <p class="note">Продажи сверены с amoCRM по номеру телефона, дубли контактов склеены. Директ дал 56% форм с сайта, поэтому стоимость нового покупателя дана диапазоном: 1 840 ₽, если все 39 продаж отнести к Директу, и 3 300 ₽ — если только его долю. Реклама окупается уже на первом заказе.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Где теряем людей</h2>
+    <div class="leak">
+      <h3>Звонки и мессенджеры не доходят до учёта</h3>
+      <div class="flow"><span>Клик в Директе</span><em>→</em><span>Сайт</span><em>→</em><span>Звонок или WhatsApp / Telegram</span><em>→</em><span class="x">Источник теряется</span><em>→</em><span>Сделка без «Директа»</span></div>
+      <p>13 из 53 обращений (25%) — нажатия на телефон и мессенджер. Метрика видит только клик: человек пишет с личного номера, менеджер заводит сделку вручную, и связь с рекламой обрывается. Мы не знаем, сколько из них купили, а тех, кто набирает номер с экрана, не видим вовсе. Продажи из Директа поэтому занижены, а самые «горячие» клиенты не участвуют в оптимизации кампаний.</p>
+    </div>
+    <div class="loss">
+      <div class="box"><div class="big">25%</div><p>обращений уходят в звонки и мессенджеры без продолжения в учёте</p></div>
+      <div class="box"><div class="big">0 заявок</div><p>с компьютеров: 342 захода, отказы 49%</p></div>
+      <div class="box"><div class="big">19 498 ₽</div><p>27% бюджета — 94 фразы без единого обращения; 36% заходов короче 10 секунд</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Что делаем дальше</h2>
+    <ol class="steps">
+      <li><div><b>Подмена номера и ссылок на мессенджеры</b><p>Отдельный номер для посетителей из Директа (Calltouch или Манго) и ссылки WhatsApp / Telegram с меткой источника. Звонки и переписки попадают в amoCRM с пометкой «Директ», а Директ учится на реальных звонках.</p></div></li>
+      <li><div><b>Источник в каждой заявке с сайта</b><p>Форма на Тильде передаёт в amoCRM метки рекламы и идентификатор посетителя — каждая продажа привязана к источнику без оценок.</p></div></li>
+      <li><div><b>Чистка рекламы</b><p>Отключаем фразы без обращений, исключаем площадки, где уходят быстрее 10–15 секунд, снижаем ставки на компьютерах.</p></div></li>
+      <li><div><b>Бюджет — в лучшую кампанию</b><p>Переносим деньги в «Поиск + РСЯ» (854 ₽ за форму) из «Поиска» (2 211 ₽).</p></div></li>
+    </ol>
+  </section>
+
+  <div class="foot"><span>TargetFactory · отчёт для Milovini</span><span>2 / 2</span></div>
+</div>
+</body></html>
