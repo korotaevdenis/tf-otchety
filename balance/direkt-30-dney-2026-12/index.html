@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Balance — Директ, 30 дней</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--dark:#202020;--green:#CEFE46;--green-t:#7FA01F;--light:#F4F4F4;--line:#E4E4E4;--muted:#777}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;color:#111;font-size:10.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:16mm 16mm 14mm;position:relative;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.foot{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--muted)}
+.cover{background:var(--dark);color:#fff;border-radius:7mm;padding:11mm 11mm 10mm;margin-bottom:8mm}
+.tag{display:inline-block;background:var(--green);color:#111;font-weight:600;font-size:8.5pt;padding:1.2mm 3.2mm;border-radius:10mm;margin-bottom:6mm}
+h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:25pt;line-height:1.08;letter-spacing:-.02em}
+.cover p{color:rgba(255,255,255,.72);margin-top:4mm;font-size:11pt;max-width:150mm}
+h2{font-family:"Inter Tight",Inter,sans-serif;font-size:15pt;font-weight:700;letter-spacing:-.01em;margin:0 0 3.5mm}
+h2 .n{color:var(--green-t);margin-right:2mm}
+section{margin-bottom:8mm}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.kpi{background:var(--light);border-radius:4mm;padding:4mm 4mm 3.5mm}
+.kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:17pt;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.kpi span{font-size:8.5pt;color:var(--muted)}
+.kpi.g{background:var(--green)} .kpi.g span{color:#333}
+.kpi.d{background:var(--dark);color:#fff} .kpi.d span{color:rgba(255,255,255,.65)}
+table{width:100%;border-collapse:collapse;font-size:9.5pt}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:8.5pt;padding:1.6mm 2mm;border-bottom:1px solid #ccc}
+td{padding:1.8mm 2mm;border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.hl td{font-weight:600;background:#F6FDE0}
+tr.tot td{font-weight:600;border-bottom:none;border-top:1px solid #bbb}
+.bar{height:2.4mm;background:var(--line);border-radius:2mm;overflow:hidden;width:38mm;display:inline-block;vertical-align:middle}
+.bar i{display:block;height:100%;background:#202020;border-radius:2mm}
+tr.hl .bar i{background:#9BC41F}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.note{font-size:8.5pt;color:var(--muted);margin-top:2mm}
+.box{border-radius:5mm;padding:5mm 5.5mm;background:var(--light)}
+.box h3{font-size:11pt;margin-bottom:1.5mm}
+.loss{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.loss .box{background:#fff;border:1px solid var(--line)}
+.loss .big{font-family:"Inter Tight",Inter,sans-serif;font-size:19pt;font-weight:700;line-height:1.05;margin-bottom:1.5mm}
+.loss p{font-size:9pt;color:#333}
+.leak{background:var(--dark);color:#fff;border-radius:5mm;padding:6mm;margin-bottom:5mm}
+.leak h3{font-size:12.5pt;margin-bottom:2mm}
+.leak p{color:rgba(255,255,255,.78);font-size:9.6pt}
+.leak .flow{display:flex;flex-wrap:wrap;row-gap:2mm;align-items:center;gap:2mm;margin:4mm 0 3.5mm;font-size:9pt}
+.leak .flow span{background:rgba(255,255,255,.1);padding:1.6mm 3mm;border-radius:10mm;white-space:nowrap}
+.leak .flow span.x{background:#FF6B4A;color:#111;font-weight:600}
+.leak .flow em{font-style:normal;color:rgba(255,255,255,.45)}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:9mm 1fr;gap:3mm;padding:3.2mm 0;border-bottom:1px solid var(--line)}
+ol.steps li:last-child{border-bottom:none}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:13pt;color:var(--green-t)}
+ol.steps b{display:block;font-size:10.5pt;margin-bottom:.6mm}
+ol.steps p{font-size:9.4pt;color:#333}
+
+@media screen{
+ html{background:#DBDBDB}
+ body{padding:24px 16px}
+ .page{width:auto;height:auto;max-width:880px;margin:0 auto 24px;background:#fff;border-radius:28px;padding:40px 40px 56px;overflow:visible}
+ .foot{bottom:22px;left:40px;right:40px}
+}
+@media screen and (max-width:700px){
+ body{padding:12px 10px}
+ .page{padding:22px 18px 48px;border-radius:20px}
+ .foot{left:18px;right:18px}
+ .cover{padding:26px 20px}
+ h1{font-size:24px}
+ .kpis{grid-template-columns:1fr 1fr}
+ .two,.loss{grid-template-columns:1fr}
+ table{font-size:12px} th,td{padding:6px 4px}
+ .bar{display:none}
+ .hm{display:none}
+ .leak .flow{flex-wrap:wrap}
+}
+</style></head><body>
+
+<div class="page">
+  <div class="cover">
+    <span class="tag">Balance · Яндекс Директ · 19 ноября — 18 декабря 2026</span>
+    <h1>Директ даёт треть трафика<br>и обращение за 587 ₽</h1>
+    <p>Итоги последних 30 дней по трём клубам: Империал, Абрикосово и Адмирал. Сколько стоит обращение, какой клуб работает лучше и где мы теряем клиентов — на звонках и в учёте заявок.</p>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>Главные цифры</h2>
+    <div class="kpis">
+      <div class="kpi"><b>63 263</b><span>показа</span></div>
+      <div class="kpi"><b>3 127</b><span>кликов · CTR 4,9%</span></div>
+      <div class="kpi"><b>43,2 ₽</b><span>цена клика</span></div>
+      <div class="kpi d"><b>134 934 ₽</b><span>расход с НДС</span></div>
+      <div class="kpi"><b>24,4%</b><span>отказов</span></div>
+      <div class="kpi"><b>1 мин 50 с</b><span>время на сайте</span></div>
+      <div class="kpi g"><b>230</b><span>обращений</span></div>
+      <div class="kpi g"><b>587 ₽</b><span>цена обращения</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Откуда приходят на сайт</h2>
+    <table>
+      <tr><th>Источник</th><th class="r">Заходы</th><th class="r">Доля</th><th></th><th class="r">Отказы</th><th class="r">Время</th><th class="r">Заявки</th></tr>
+      <tr><td>Поиск (Яндекс, Google)</td><td class="r">3 206</td><td class="r">32,1%</td><td><span class="bar"><i style="width:32.1%"></i></span></td><td class="r">14,5%</td><td class="r">2:54</td><td class="r">106</td></tr>
+      <tr class="hl"><td>Яндекс Директ</td><td class="r">3 147</td><td class="r">31,5%</td><td><span class="bar"><i style="width:31.5%"></i></span></td><td class="r">24,4%</td><td class="r">1:50</td><td class="r">94</td></tr>
+      <tr><td>Прямые заходы</td><td class="r">2 619</td><td class="r">26,2%</td><td><span class="bar"><i style="width:26.2%"></i></span></td><td class="r">51,3%</td><td class="r">1:22</td><td class="r">34</td></tr>
+      <tr><td>Ссылки (Карты, 2ГИС и др.)</td><td class="r">487</td><td class="r">4,9%</td><td><span class="bar"><i style="width:4.9%"></i></span></td><td class="r">21,8%</td><td class="r">2:09</td><td class="r">20</td></tr>
+      <tr><td>Внутренние переходы</td><td class="r">424</td><td class="r">4,2%</td><td><span class="bar"><i style="width:4.2%"></i></span></td><td class="r">39,9%</td><td class="r">1:43</td><td class="r">1</td></tr>
+      <tr><td>Соцсети и прочее</td><td class="r">107</td><td class="r">1,1%</td><td><span class="bar"><i style="width:1.1%"></i></span></td><td class="r">—</td><td class="r">—</td><td class="r">6</td></tr>
+      <tr class="tot"><td>Всего</td><td class="r">9 990</td><td class="r">100%</td><td></td><td class="r">28,7%</td><td class="r">2:04</td><td class="r">261</td></tr>
+    </table>
+    <p class="note">Данные Яндекс Метрики, 19 ноября — 18 декабря, атрибуция по последнему значимому переходу. Заявки — отправленные формы записи и покупки карты.</p>
+  </section>
+
+  <div class="foot"><span>TargetFactory · отчёт для Balance</span><span>1 / 2</span></div>
+</div>
+
+<div class="page">
+  <section>
+    <h2><span class="n">03</span>Обращения по клубам</h2>
+    <div class="scroll"><table>
+      <tr><th>Клуб</th><th class="r">Расход</th><th class="hm r">Клики</th><th class="hm r">Цена клика</th><th class="r">Заявки</th><th class="hm r">Телефон</th><th class="hm r">Мессенджер</th><th class="r">Обращения</th><th class="r">Цена</th></tr>
+      <tr><td>Империал</td><td class="r">109 312 ₽</td><td class="hm r">2 189</td><td class="hm r">49,9 ₽</td><td class="r">63</td><td class="hm r">67</td><td class="hm r">20</td><td class="r">150</td><td class="r">729 ₽</td></tr>
+      <tr><td>Абрикосово</td><td class="r">23 792 ₽</td><td class="hm r">745</td><td class="hm r">31,9 ₽</td><td class="r">14</td><td class="hm r">25</td><td class="hm r">6</td><td class="r">45</td><td class="r">529 ₽</td></tr>
+      <tr class="hl"><td>Адмирал</td><td class="r">1 830 ₽</td><td class="hm r">193</td><td class="hm r">9,5 ₽</td><td class="r">4</td><td class="hm r">6</td><td class="hm r">0</td><td class="r">10</td><td class="r">183 ₽</td></tr>
+      <tr><td>Без метки кампании</td><td class="r">—</td><td class="hm r">—</td><td class="hm r">—</td><td class="r">13</td><td class="hm r">10</td><td class="hm r">2</td><td class="r">25</td><td class="r">—</td></tr>
+      <tr class="tot"><td>Всего</td><td class="r">134 934 ₽</td><td class="hm r">3 127</td><td class="hm r">43,2 ₽</td><td class="r">94</td><td class="hm r">108</td><td class="hm r">28</td><td class="r">230</td><td class="r">587 ₽</td></tr>
+    </table></div>
+    <p class="note">Обращение — заявка с сайта, нажатие на номер телефона или переход в мессенджер; «Цена» — расход на одно обращение. Империал работал весь период, Абрикосово — с 7 декабря, Адмирал — с 9 декабря. Одна заявка с сайта обходится в 1 435 ₽ в среднем, в Империале — 1 735 ₽, в Абрикосово — 1 699 ₽, в Адмирале — 458 ₽.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Где теряем людей</h2>
+    <div class="leak">
+      <h3>Каждый четвёртый звонок остаётся без ответа</h3>
+      <div class="flow"><span>Реклама, Карты, 2ГИС</span><em>→</em><span>Звонок в клуб</span><em>→</em><span class="x">Не дозвонился</span><em>→</em><span>Ушёл к конкуренту</span></div>
+      <p>За 30 дней в клубы позвонили 1&nbsp;775 раз, 442 звонка (25%) не состоялись. Больше всего — в Абрикосово: 247 из 848 (29%) и в Адмирале: 93 из 337 (28%). Звонящий прямо сейчас выбирает клуб. Если ему не ответили, он звонит следующему в списке. Звонки с рекламы при этом не подписаны клубом: 41 из 47 звонков из Директа записаны на кампанию Империала, поэтому вклад рекламы Абрикосово и Адмирала занижен.</p>
+    </div>
+    <div class="loss">
+      <div class="box"><div class="big">25%</div><p>звонков не состоялись: 442 из 1&nbsp;775, в Абрикосово — 29%</p></div>
+      <div class="box"><div class="big">1 из 3</div><p>«заявок» для Директа — не заявки: цель «Отправка формы» считает и вход в личный кабинет</p></div>
+      <div class="box"><div class="big">24%</div><p>заходов с рекламы короче 10 секунд; с компьютеров заявку оставляют в 1,6 раза реже, чем с телефона</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Что делаем дальше</h2>
+    <ol class="steps">
+      <li><div><b>Пропущенные звонки — в работу</b><p>Ежедневный список недозвонов по каждому клубу и перезвон в течение 15 минут. В Абрикосово и Адмирале — проверить, хватает ли администраторов в часы пик.</p></div></li>
+      <li><div><b>Директ платит только за настоящие заявки</b><p>Меняем цель в кампаниях: вместо «Отправки формы», которая считает вход в личный кабинет, — заявка с сайта и уникальный звонок от нового клиента.</p></div></li>
+      <li><div><b>Свой номер для рекламы каждого клуба</b><p>Подмена номера на страницах Абрикосово и Адмирала: каждый звонок с рекламы записывается на свой клуб, а заявки с источником уходят в 1С.</p></div></li>
+      <li><div><b>Тест: забираем трафик у конкурентов</b><p>С 17 декабря в Абрикосово работают ручные ставки и реклама по запросам конкурентов. Итоги — через неделю: оставляем запросы, где заявка дешевле 2 500 ₽.</p></div></li>
+    </ol>
+  </section>
+
+  <div class="foot"><span>TargetFactory · отчёт для Balance</span><span>2 / 2</span></div>
+</div>
+</body></html>
