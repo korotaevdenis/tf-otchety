@@ -74,12 +74,13 @@ ol.steps p{font-size:9.4pt;color:#333}
  .leak .flow{flex-wrap:wrap}
 }
 td.up{color:#5C8A00;font-weight:700}
+.sm{display:none}
 .pill{display:inline-block;background:var(--green);border-radius:10mm;padding:.4mm 2.4mm;font-size:8pt;font-weight:600;margin-left:1.5mm;white-space:nowrap}
 .wins{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
 .wins .box{background:#F6FDE0}
 .wins .big{font-family:"Inter Tight",Inter,sans-serif;font-size:19pt;font-weight:700;line-height:1.05;margin-bottom:1.5mm}
 .wins p{font-size:9pt;color:#333}
-@media screen and (max-width:700px){.wins{grid-template-columns:1fr}}
+@media screen and (max-width:700px){.wins{grid-template-columns:1fr}table.tight{font-size:11px}.sm{display:inline}table.tight th,table.tight td{padding:6px 3px}}
 </style></head><body>
 
 <div class="page">
@@ -153,21 +154,17 @@ td.up{color:#5C8A00;font-weight:700}
 
 <div class="page">
   <section>
-    <h2><span class="n">05</span>Самые результативные запросы</h2>
-    <div class="scroll"><table>
-      <tr><th>Запрос</th><th class="r">Переходы</th><th class="r">Цена клика</th><th class="r">Время</th><th class="r">Отказы</th><th class="r">Обращения</th></tr>
-      <tr class="hl"><td>баланс фитнес клуб краснодар</td><td class="r">161</td><td class="r">157 ₽</td><td class="r">3:13</td><td class="r">14%</td><td class="r">24</td></tr>
-      <tr><td>баланс фитнес клуб краснодар губернский</td><td class="r">47</td><td class="r">81 ₽</td><td class="r">3:27</td><td class="r">4%</td><td class="r">14</td></tr>
-      <tr><td>баланс абрикосово краснодар</td><td class="r">44</td><td class="r">251 ₽</td><td class="r">2:50</td><td class="r">11%</td><td class="r">13</td></tr>
-      <tr><td>баланс краснодар</td><td class="r">67</td><td class="r">172 ₽</td><td class="r">3:33</td><td class="r">16%</td><td class="r">12</td></tr>
-      <tr><td>баланс фитнес клуб краснодар бородинская</td><td class="r">23</td><td class="r">65 ₽</td><td class="r">3:34</td><td class="r">0%</td><td class="r">5</td></tr>
-      <tr><td>balance краснодар</td><td class="r">60</td><td class="r">42 ₽</td><td class="r">3:17</td><td class="r">12%</td><td class="r">4</td></tr>
-      <tr><td>баланс фитнес клуб</td><td class="r">58</td><td class="r">41 ₽</td><td class="r">2:38</td><td class="r">17%</td><td class="r">4</td></tr>
-      <tr><td>баланс краснодар бородинская</td><td class="r">9</td><td class="r">107 ₽</td><td class="r">5:26</td><td class="r">0%</td><td class="r">4</td></tr>
-      <tr><td>баланс фитнес</td><td class="r">17</td><td class="r">69 ₽</td><td class="r">2:54</td><td class="r">0%</td><td class="r">3</td></tr>
-      <tr><td>balance краснодар губернский</td><td class="r">17</td><td class="r">101 ₽</td><td class="r">3:31</td><td class="r">12%</td><td class="r">2</td></tr>
+    <h2><span class="n">05</span>Новые клиенты: запросы без нашего бренда</h2>
+    <div class="scroll"><table class="tight">
+      <tr><th>Тема</th><th class="r"><span class="hm">Переходы</span><span class="sm">Перех.</span></th><th class="r"><span class="hm">Цена клика</span><span class="sm">Клик</span></th><th class="r">Время</th><th class="r"><span class="hm">Отказы</span><span class="sm">Отк.</span></th><th class="r"><span class="hm">Обращения</span><span class="sm">Обращ.</span></th></tr>
+      <tr class="hl"><td>Клубы-конкуренты</td><td class="r">275</td><td class="r">30,5 ₽</td><td class="r">1:08</td><td class="r">37%</td><td class="r">8</td></tr>
+      <tr><td>Фитнес-клуб и спортзал</td><td class="r">372</td><td class="r">11,4 ₽</td><td class="r">0:59</td><td class="r">27%</td><td class="r">6</td></tr>
+      <tr><td>Бассейн и СПА</td><td class="r">370</td><td class="r">5,3 ₽</td><td class="r">1:10</td><td class="r">33%</td><td class="r">5</td></tr>
+      <tr><td>Детские занятия</td><td class="r">92</td><td class="r">10,8 ₽</td><td class="r">0:22</td><td class="r">48%</td><td class="r">4</td></tr>
+      <tr><td>Пилатес, танцы, единоборства</td><td class="r">157</td><td class="r">21,6 ₽</td><td class="r">0:45</td><td class="r">41%</td><td class="r">3</td></tr>
     </table></div>
-    <p class="note">19 ноября — 18 декабря, поисковые запросы из Директа. Люди, которые ищут Balance по названию, проводят на сайте больше 3 минут и почти не уходят сразу: отказов 13% против 24% в среднем по рекламе. Кампании работают с оплатой за конверсии, поэтому цена клика по запросу — это расход по нему, делённый на клики.</p>
+    <p class="note">19 ноября — 18 декабря, поисковые запросы из Директа, в которых нет названия Balance. Это люди, которые искали фитнес вообще или другой клуб — и пришли к нам. Клик по таким запросам стоит от 5 до 30 ₽. Цена клика — расход по запросам темы, делённый на клики: кампании работают с оплатой за конверсии.</p>
+    <div class="box" style="margin-top:4mm"><h3>Забираем клиентов у конкурентов</h3><p style="font-size:9.4pt;color:#333">8 обращений пришли от людей, которые искали другие клубы: Black Croc, 50GYM, KINEXT, «Просто спорт», «Мега фитнес», Fitness Life, «Физра». С 17 декабря мы выкупаем эти запросы ручными ставками — такие обращения станут регулярными.</p></div>
   </section>
 
   <section>
