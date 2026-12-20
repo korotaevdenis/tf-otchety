@@ -22,6 +22,8 @@ section{margin-bottom:8mm}
 .kpi span{font-size:8.5pt;color:var(--muted)}
 .kpi.g{background:var(--green)} .kpi.g span{color:#333}
 .kpi.d{background:var(--dark);color:#fff} .kpi.d span{color:rgba(255,255,255,.65)}
+.kpi.split{grid-column:span 2;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.kpi.split span{display:block}
 table{width:100%;border-collapse:collapse;font-size:9.5pt}
 th{text-align:left;font-weight:600;color:var(--muted);font-size:8.5pt;padding:1.6mm 2mm;border-bottom:1px solid #ccc}
 td{padding:1.8mm 2mm;border-bottom:1px solid var(--line)}
@@ -86,7 +88,7 @@ td.up{color:#5C8A00;font-weight:700}
 <div class="page">
   <div class="cover">
     <span class="tag">Balance · Яндекс Директ · 19 ноября — 18 декабря 2026</span>
-    <h1>Заявка с сайта — вдвое дешевле, чем месяц назад, а трафик с рекламы — качественнее, чем год назад</h1>
+    <h1>Обращение с рекламы — на треть дешевле, чем месяц назад, а трафик — качественнее, чем год назад</h1>
     <p>Итоги последних 30 дней по трём клубам: Империал, Абрикосово и Адмирал. В первый месяц мы перезапустили рекламу, связали Calltouch с 1С и настроили цели, теперь каждое обращение видно. В этом месяце держим показатели и улучшаем их.</p>
   </div>
 
@@ -97,18 +99,17 @@ td.up{color:#5C8A00;font-weight:700}
       <div class="kpi"><b>3&nbsp;127</b><span>кликов · CTR 4,9%</span></div>
       <div class="kpi"><b>43,2 ₽</b><span>цена клика</span></div>
       <div class="kpi d"><b>134&nbsp;934 ₽</b><span>расход с НДС</span></div>
-      <div class="kpi"><b>94</b><span>заявки с сайта</span></div>
-      <div class="kpi"><b>1&nbsp;435 ₽</b><span>цена заявки с сайта</span></div>
-      <div class="kpi g"><b>230</b><span>обращений: заявки, звонки, мессенджеры</span></div>
+      <div class="kpi g"><b>230</b><span>обращений с рекламы</span></div>
       <div class="kpi g"><b>587 ₽</b><span>цена обращения</span></div>
+      <div class="kpi split"><div><b>94</b><span>заявки с сайта</span></div><div><b>108</b><span>звонков</span></div><div><b>28</b><span>в мессенджеры</span></div></div>
     </div>
-    <p class="note">19 ноября — 18 декабря 2026. Обращение — заявка с сайта, нажатие на номер телефона или переход в мессенджер.</p>
+    <p class="note">19 ноября — 18 декабря 2026. Обращение — заявка с сайта, звонок (нажатие на номер телефона) или переход в мессенджер. Цена обращения — весь расход, делённый на все обращения: реклама одна на все способы связи, поэтому цену считаем одну.</p>
   </section>
 
   <section>
     <h2><span class="n">02</span>Что стало лучше</h2>
     <div class="wins">
-      <div class="box"><div class="big">−53%</div><p>цена заявки с сайта: 1&nbsp;435 ₽ вместо 3&nbsp;043 ₽ в прошлом месяце</p></div>
+      <div class="box"><div class="big">+47%</div><p>заявок с сайта: 94 вместо 64 в прошлом месяце, при расходе на треть меньше</p></div>
       <div class="box"><div class="big">−32%</div><p>цена обращения: 587 ₽ вместо 862 ₽. Расход на треть меньше, а обращений больше — 230 против 226</p></div>
       <div class="box"><div class="big">×3</div><p>время на сайте: 1 мин 50 с против 36 с год назад. Сразу уходят 24% посетителей, а год назад — 53%</p></div>
     </div>
@@ -129,7 +130,6 @@ td.up{color:#5C8A00;font-weight:700}
       <tr><td>Заявки с сайта</td><td class="r">—</td><td class="r">15</td><td class="r up">64</td><td class="r up">94</td></tr>
       <tr><td>Заявок в день</td><td class="r">—</td><td class="r">0,5</td><td class="r up">2,1</td><td class="r up">3,1</td></tr>
       <tr><td>Заход → заявка</td><td class="r">—</td><td class="r">0,08%</td><td class="r up">1,5%</td><td class="r up">3,0%</td></tr>
-      <tr><td>Цена заявки с сайта</td><td class="r">—</td><td class="r">—</td><td class="r">3&nbsp;043 ₽</td><td class="r up">1&nbsp;435 ₽</td></tr>
       <tr><td>Обращения</td><td class="r">—</td><td class="r">—</td><td class="r">226</td><td class="r up">230</td></tr>
       <tr><td>Цена обращения</td><td class="r">—</td><td class="r">—</td><td class="r">862 ₽</td><td class="r up">587 ₽</td></tr>
     </table></div>
